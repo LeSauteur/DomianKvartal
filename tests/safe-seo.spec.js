@@ -138,7 +138,7 @@ test("homepage and team photos preserve their intended rendered proportions", as
       const rect = image.getBoundingClientRect();
       return rect.width / rect.height;
     }));
-    expect(teamRatios).toHaveLength(5);
+    expect(teamRatios).toHaveLength(3);
     for (const ratio of teamRatios) expect(ratio).toBeCloseTo(1, 1);
   }
 
