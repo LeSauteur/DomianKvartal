@@ -90,11 +90,11 @@ test("entity graph uses one organization id and only verified profile URLs", () 
 });
 
 test("public specialists are represented as Person nodes connected to the organization", () => {
-  const html = read("team/zukhra-alieva.html");
+  const html = read("team/zukhra-alieva.html").replace(/<!--[\s\S]*?-->/gu, "");
   const personNodes = jsonLd("team/zukhra-alieva.html").filter((node) => node["@type"] === "Person");
   const profileIds = [...html.matchAll(/class=["'][^"']*\bagent-card\b[^"']*["'][^>]*\bid=["']([^"']+)["']/giu)]
     .map((match) => match[1]);
-  assert.equal(profileIds.length, 5);
+  assert.equal(profileIds.length, 3);
   assert.equal(personNodes.length, profileIds.length);
   for (const person of personNodes) {
     assert.equal(person.worksFor?.["@id"], ORG_ID);
